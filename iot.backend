@@ -1,0 +1,86 @@
+#include <SoftwareSerial.h>
+#include <LiquidCrystal.h>
+LiquidCrystal lcd(4, 5, 6,7, 8, 9);
+SoftwareSerial mySerial(2, 3);
+const int SIREN=13;
+const int PEPPER=10;
+void setup()
+{
+Serial.begin(9600);
+mySerial.begin(9600);
+lcd.begin(16, 2);
+pinMode(SIREN, OUTPUT);
+pinMode(PEPPER, OUTPUT);
+digitalWrite(SIREN, LOW);
+digitalWrite(PEPPER, LOW);
+lcd.SetCursor(0, 0);
+lcd.print("IOT BASED WOMEN ");
+lcd.SetCursor(0, 1);
+lcd.print("SAFETY DEVICES ");
+delay(3000);
+lcd.setCursor(0, 0);
+lcd.print("WAITINGFOR VOICE");
+lcd.SetCursor(0, 1);
+lcd.priint(" COMMAND. . .");
+}
+void loop()
+{
+if(mySerial.available()>0)
+{
+a=mySerial.readString();
+myserial.print(a);
+a.trim();
+if(a=="help");
+{
+lcd.SetCursor(0, 0);
+lcd.print(" SOS HELP CODE ");
+lcd.SetCursor(0, 1);
+lcd.print(" RECEIVED. . .");
+digitalWrite(SIREN, HIGH);
+helpsms();
+digitalWrite(SIREN, LOW);
+lcd.SetCursor(0, 0);
+lcd.print("WAITINGFOR VOICE");
+lcd.SetCursor(0,1);
+lcd.print(" COMMAND. . .");
+}
+if(a=="pepper")
+{
+lcd.SetCursor(0, 0);
+lcd.print("PEPPER SPRAY");
+lcd.SetCursor(0, 1);
+lcd.print(" ACTIVATED ");
+digitalWrite(PEPPER, HIGH);
+delay(5000);
+digitalWrite(PEPPER, LOW);
+lcd.SetCursor(0, 0);
+lcd.print("WAITINGFOR VOICE");
+lcd.SetCursor(0, 1);
+lcd.print(" COMMAND. . .");
+}
+}
+}
+void helpsms()
+{
+mySerial.print("AT");
+mySerial.write(13);
+mySerial.write(10);
+delay(1000);
+mySeral.write(13);
+mySerial.write(10);
+delay(1000);
+mySerial.println("AT + CMFG=\"9876543210\");
+mySerial.write(13);
+mySerial.write(10);
+delay(1000);
+mySerial.println("ALERT WOMEN NEEDS HELP AT BELOW LOCATION!!");
+mySerial.println("https://www.hailstonetechnology.in/iot/womensafetydevices.html");
+mySeral.write(26);
+mySeral.write(10);
+delay(7000);
+lcd.SetCursor(0, 0);
+lcd.priint(" SMS SENT ");
+lcd.SetCursor(0, 1);
+lcd.print(" SUCCESSFULLY ");
+delay(2000);
+}
